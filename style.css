@@ -19,10 +19,3 @@ nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:
 @media(max-width:640px){html{scroll-padding-top:130px}header{position:relative;flex-direction:column;align-items:center;gap:14px;padding:17px 5%}.brand-logo{height:36px}nav{justify-content:center;gap:8px 17px}nav a{font-size:.65rem;letter-spacing:1.2px}.hero{min-height:620px;height:auto;padding:85px 7%;background-position:58% center}.hero h1{font-size:2.35rem}.hero p{font-size:.98rem}.btn-luxury{padding:13px 18px;font-size:.68rem;letter-spacing:1.5px}.about{padding:70px 7%}.about-container{flex-direction:column;align-items:stretch;gap:32px}.about-text-panel{max-width:none}.about-visual-panel{flex:auto;width:100%;height:320px}.curated-tagline{font-size:.72rem;letter-spacing:2.5px}.services{padding:75px 6%}.center-header{margin-bottom:35px}.luxury-services-grid{grid-template-columns:1fr;gap:14px}.service-strip-card{min-height:310px;padding:25px}.portfolio{padding:75px 0}.immersive-portfolio-wall{grid-template-columns:1fr 1fr}.portfolio-cell{min-height:245px}.cell-hover-details{opacity:1;background:linear-gradient(to top,rgba(0,0,0,.72),transparent 75%);align-items:flex-end}.cell-hover-details h3{font-size:.78rem;letter-spacing:.8px}.minimal-statement{padding:70px 7%}.statement-grid{flex-direction:column;gap:35px}.statement-column h3{font-size:1.25rem}.inquire{padding:70px 7%}.inquire-wrapper{grid-template-columns:1fr;gap:35px}.form-row-split{grid-template-columns:1fr}.footer-bottom{flex-direction:column;gap:5px}.footer-bottom p{font-size:.68rem}}
 @media(max-width:380px){nav{gap:7px 12px}nav a{font-size:.6rem}.hero h1{font-size:2rem}.portfolio-cell{min-height:205px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-
-/* FIT TEK - Main Heading Font */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
-
-h1, h2, h3, .hero-title, .section-title {
-    font-family: 'Montserrat', sans-serif;
-}
