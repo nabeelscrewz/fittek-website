@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fit Tek LLC | Bespoke Interior Architecture & Fit-Out</title>
     <!-- Premium Editorial Fonts -->
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@200;300;400&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -16,10 +16,13 @@
     <header>
         <a href="#" class="brand-container">
             <!-- Ensure your uploaded logo image is named logo.png -->
-            <img src="logo.jpg" alt="Fit Tek LLC Logo" class="brand-logo">
+            <img src="logo.png" alt="Fit Tek LLC Logo" class="brand-logo">
             <span class="brand-name">FIT TEK</span>
         </a>
-        <nav>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <nav id="main-navigation">
             <a href="#about">The Studio</a>
             <a href="#services">Expertise</a>
             <a href="#projects">Portfolio</a>
@@ -178,7 +181,7 @@
                     <p class="studio-location">FIT TEK LLC — DUBAI, UAE</p>
                     <p>Inquiries: <a href="mailto:info@fittekuae.com">info@fittekuae.com</a></p>
                     <p>Mobile: <a href="tel:+971544296465">+971 54 429 6465</a></p>
-                    <p>Direct WhatsApp: <a href="https://wa.me" target="_blank" class="gold-accent-link">+971 50 260 0539</a></p>
+                    <p>Direct WhatsApp: <a href="https://wa.me/971502600539" target="_blank" rel="noopener" class="gold-accent-link">+971 50 260 0539</a></p>
                 </div>
             </div>
             <div class="inquire-form-panel">
@@ -203,5 +206,21 @@
         </div>
     </footer>
 
+    <script>
+        const menuToggle = document.querySelector('.menu-toggle');
+        const mainNavigation = document.querySelector('#main-navigation');
+        menuToggle.addEventListener('click', () => {
+            const isOpen = mainNavigation.classList.toggle('is-open');
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+        });
+        mainNavigation.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mainNavigation.classList.remove('is-open');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.setAttribute('aria-label', 'Open navigation');
+            });
+        });
+    </script>
 </body>
 </html>
