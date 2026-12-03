@@ -712,3 +712,36 @@ a {
     background: #b89555;
     margin-top: 12px;
 }
+/* FITTEK – Architectural Header Background */
+
+.site-header {
+    background-color: #faf9f6;
+    background-image:
+        linear-gradient(rgba(184, 149, 85, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(184, 149, 85, 0.07) 1px, transparent 1px);
+    background-size: 35px 35px;
+    border-bottom: 1px solid rgba(184, 149, 85, 0.20);
+    position: absolute;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Subtle architectural linework */
+.site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.45;
+    background:
+        linear-gradient(90deg, transparent 48%, rgba(184,149,85,0.15) 48.2%, transparent 48.5%),
+        linear-gradient(0deg, transparent 65%, rgba(184,149,85,0.12) 65.2%, transparent 65.5%),
+        repeating-linear-gradient(
+            135deg,
+            transparent 0px,
+            transparent 45px,
+            rgba(120,120,120,0.035) 46px,
+            transparent 47px
+        );
+}
