@@ -794,3 +794,11 @@ a {
         font-size: 40px;
     }
 }
+.brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    line-height: 1.2;
+    color: #202020;
+}
