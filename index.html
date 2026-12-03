@@ -20,7 +20,7 @@
 
 <body>
 
-    <!-- Minimal Floating Navigation -->
+    <!-- HEADER -->
     <header class="site-header">
 
         <a href="#" class="brand-container">
@@ -44,25 +44,9 @@
     </header>
 
 
-    <!-- Cinematic Hero Section with Luxury Video Background -->
+    <!-- HERO SECTION -->
     <section class="hero">
 
-        <!-- Background Video -->
-        <video class="hero-video"
-               autoplay
-               muted
-               loop
-               playsinline
-               preload="auto">
-
-            <source src="assets:luxury-interior.mp4.mp4" type="video/mp4">
-
-        </video>
-
-        <!-- Cinematic Overlay -->
-        <div class="hero-overlay"></div>
-
-        <!-- Hero Content -->
         <div class="hero-content">
 
             <span class="hero-eyebrow">FIT TEK LLC</span>
@@ -83,7 +67,7 @@
     </section>
 
 
-    <!-- The Studio (About) -->
+    <!-- ABOUT / THE STUDIO -->
     <section id="about" class="about">
 
         <div class="about-container">
@@ -124,14 +108,12 @@
     </section>
 
 
-    <!-- Expertise / Services -->
+    <!-- SERVICES -->
     <section id="services" class="services">
 
         <div class="center-header">
 
-            <span class="section-eyebrow">
-                Our Specialization
-            </span>
+            <span class="section-eyebrow">Our Specialization</span>
 
             <h2 class="minimal-title white-text">
                 The Architecture of Interiors
@@ -200,7 +182,7 @@
     </section>
 
 
-    <!-- Portfolio -->
+    <!-- PORTFOLIO -->
     <section id="projects" class="portfolio">
 
         <div class="center-header">
@@ -254,7 +236,7 @@
     </section>
 
 
-    <!-- Why Us -->
+    <!-- WHY CHOOSE FITTEK -->
     <section class="minimal-statement">
 
         <div class="statement-grid">
@@ -274,17 +256,29 @@
 
             <div class="statement-column-list">
 
-                <div class="list-item-minimal"><span>•</span> Premium Quality Workmanship</div>
+                <div class="list-item-minimal">
+                    <span>•</span> Premium Quality Workmanship
+                </div>
 
-                <div class="list-item-minimal"><span>•</span> Experienced Architectural &amp; Engineering Team</div>
+                <div class="list-item-minimal">
+                    <span>•</span> Experienced Architectural &amp; Engineering Team
+                </div>
 
-                <div class="list-item-minimal"><span>•</span> Meticulously Tailored Material Solutions</div>
+                <div class="list-item-minimal">
+                    <span>•</span> Meticulously Tailored Material Solutions
+                </div>
 
-                <div class="list-item-minimal"><span>•</span> On-Schedule Project Commissioning</div>
+                <div class="list-item-minimal">
+                    <span>•</span> On-Schedule Project Commissioning
+                </div>
 
-                <div class="list-item-minimal"><span>•</span> Transparent, Competitive Value Matrices</div>
+                <div class="list-item-minimal">
+                    <span>•</span> Transparent, Competitive Value Matrices
+                </div>
 
-                <div class="list-item-minimal"><span>•</span> Specialized Private Client Account Desk</div>
+                <div class="list-item-minimal">
+                    <span>•</span> Specialized Private Client Account Desk
+                </div>
 
             </div>
 
@@ -293,7 +287,7 @@
     </section>
 
 
-    <!-- Contact & Inquiries -->
+    <!-- CONTACT SECTION -->
     <section id="contact" class="inquire">
 
         <div class="inquire-wrapper">
@@ -382,7 +376,7 @@
     </section>
 
 
-    <!-- Editorial Footer -->
+    <!-- FOOTER -->
     <footer class="editorial-footer">
 
         <div class="footer-bottom">
@@ -401,5 +395,63 @@
     </footer>
 
 
+    <!-- PREMIUM SCROLL ANIMATIONS -->
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const revealElements = document.querySelectorAll(
+            ".section-eyebrow, .minimal-title, .about-text-panel, " +
+            ".about-visual-panel, .service-strip-card, " +
+            ".portfolio-cell, .statement-column, " +
+            ".statement-column-list, .inquire-brief, .inquire-form-panel"
+        );
+
+        revealElements.forEach((element, index) => {
+
+            element.classList.add("scroll-reveal");
+
+            if (element.classList.contains("service-strip-card")) {
+                element.style.setProperty(
+                    "--reveal-delay",
+                    (index % 6) * 100 + "ms"
+                );
+            }
+
+        });
+
+        if (!("IntersectionObserver" in window)) {
+            revealElements.forEach(element => {
+                element.classList.add("is-visible");
+            });
+            return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("is-visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        });
+
+        revealElements.forEach(element => {
+            observer.observe(element);
+        });
+
+    });
+    </script>
+
 </body>
 </html>
+
