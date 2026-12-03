@@ -743,5 +743,32 @@ a {
             transparent 45px,
             rgba(120,120,120,0.035) 46px,
             transparent 47px
+            /* FITTEK – Subtle Grey Architectural Header */
+
+.site-header {
+    position: absolute;
+    background-color: #ffffff;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.site-header::before {
+    content: "";
+    position: absolute;
+    top: -35px;
+    right: 2%;
+    width: 48%;
+    height: 180px;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url("https://www.transparenttextures.com/patterns/architect.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    opacity: 0.12;
+    filter: grayscale(100%);
+}
         );
 }
