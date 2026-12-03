@@ -1,79 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@200;300;400;500;600;700&display=swap');
 
-:root {
-    --ivory: #F5F4F0;
-    --white: #FFFFFF;
-    --grey: #77736D;
-    --charcoal: #292929;
-    --light-grey: #E9E7E1;
-    --line: #DCD9D1;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--ivory);
-    color: var(--charcoal);
-    font-family: 'Montserrat', sans-serif;
-    line-height: 1.8;
-}
-
-/* FITTEK PREMIUM SCROLL REVEAL */
-
-.scroll-reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition:
-        opacity 0.9s ease,
-        transform 0.9s cubic-bezier(0.2, 0.65, 0.3, 1);
-    transition-delay: var(--reveal-delay, 0ms);
-}
-
-.scroll-reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Portfolio reveal */
-.portfolio-cell.scroll-reveal {
-    transform: translateY(35px) scale(0.97);
-}
-
-.portfolio-cell.scroll-reveal.is-visible {
-    transform: translateY(0) scale(1);
-}
-
-/* Service cards */
-.service-strip-card.scroll-reveal {
-    transform: translateY(45px);
-}
-
-.service-strip-card.scroll-reveal.is-visible {
-    transform: translateY(0);
-}
-
-/* Reduced motion accessibility */
-@media (prefers-reduced-motion: reduce) {
-    .scroll-reveal,
-    .portfolio-cell,
-    .service-strip-card {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-}
-
-a {
-    color: inherit;
-}
+/* FITTEK – PREMIUM LUXURY HEADER */
 
 .site-header {
     position: absolute;
@@ -85,12 +11,16 @@ a {
     align-items: center;
     justify-content: space-between;
     z-index: 1000;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(41, 41, 41, 0.07);
 }
 
 .brand-container {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 15px;
     text-decoration: none;
 }
 
@@ -103,672 +33,146 @@ a {
 .brand-copy {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 2px;
 }
 
 .brand-name {
-    font-size: 25px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
     font-weight: 600;
     letter-spacing: 4px;
-    line-height: 1.2;
+    line-height: 1;
+    color: #292929;
 }
 
 .brand-tagline {
-    font-size: 9px;
-    letter-spacing: 2px;
-    color: var(--grey);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    font-weight: 500;
+    letter-spacing: 2.4px;
+    color: #89847b;
+    margin-top: 5px;
 }
 
 .site-header nav {
     display: flex;
-    gap: 32px;
+    align-items: center;
+    gap: 35px;
 }
 
 .site-header nav a {
+    position: relative;
     text-decoration: none;
-    font-size: 11px;
-    letter-spacing: 1px;
-    transition: opacity .3s;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: #33312e;
+    transition: color .3s ease;
+}
+
+.site-header nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 1px;
+    background: #a58a5b;
+    transition: width .3s ease;
 }
 
 .site-header nav a:hover {
-    opacity: .5;
+    color: #a58a5b;
 }
 
-.hero {
-    min-height: 750px;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    padding: 150px 10% 80px;
-    position: relative;
-    background:
-        linear-gradient(90deg, rgba(245,244,240,.96), rgba(245,244,240,.75), rgba(245,244,240,.2)),
-        url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85')
-        center/cover no-repeat;
-}
-
-.hero-content {
-    max-width: 720px;
-}
-
-.hero-eyebrow,
-.section-eyebrow {
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--grey);
-}
-
-.hero h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 6vw, 78px);
-    font-weight: 400;
-    line-height: 1.05;
-    margin: 25px 0;
-}
-
-.hero p {
-    max-width: 520px;
-    font-size: 13px;
-    color: #666;
-    margin-bottom: 35px;
-}
-
-.btn-luxury {
-    display: inline-block;
-    padding: 15px 28px;
-    border: 1px solid var(--charcoal);
-    text-decoration: none;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    transition: .3s;
-}
-
-.btn-luxury:hover {
-    background: var(--charcoal);
-    color: white;
-}
-
-.about {
-    padding: 120px 9%;
-    background: var(--ivory);
-}
-
-.about-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 80px;
-}
-
-.minimal-title {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(42px, 5vw, 62px);
-    font-weight: 400;
-    line-height: 1.1;
-    margin: 20px 0 30px;
-}
-
-.about-text-panel p {
-    font-size: 13px;
-    color: #696762;
-    margin-bottom: 20px;
-}
-
-.curated-tagline {
-    margin-top: 35px;
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-.about-visual-panel {
-    min-height: 520px;
-    background: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85') center/cover;
-}
-.services {
-    padding: 110px 7%;
-    background: #EAE8E2;
-}
-
-.center-header {
-    text-align: center;
-    margin-bottom: 55px;
-}
-
-.luxury-services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-}
-
-.service-strip-card {
-    min-height: 340px;
-    position: relative;
-    display: flex;
-    align-items: flex-end;
-    padding: 30px;
-    background-size: cover;
-    background-position: center;
-    overflow: hidden;
-    color: white;
-}
-
-.service-bg-1 {
-    background-image: url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80');
-}
-
-.service-bg-2 {
-    background-image: url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80');
-}
-
-.service-bg-3 {
-    background-image: url('https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=80');
-}
-
-.service-bg-4 {
-    background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80');
-}
-
-.service-bg-5 {
-    background-image: url('https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=900&q=80');
-}
-
-.service-bg-6 {
-    background-image: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80');
-}
-
-.card-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(transparent, rgba(0,0,0,.68));
-}
-
-.card-inner-content {
-    position: relative;
-    z-index: 1;
-}
-
-.card-number {
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.card-inner-content h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 29px;
-    font-weight: 500;
-    margin: 10px 0;
-}
-
-.card-inner-content p {
-    font-size: 11px;
-    line-height: 1.8;
-}
-
-.portfolio {
-    padding: 110px 7%;
-    background: var(--ivory);
-}
-
-.immersive-portfolio-wall {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-}
-
-.portfolio-cell {
-    height: 300px;
-    position: relative;
-    background-position: center;
-    background-size: cover;
-}
-
-.cell-bg-1 {
-    background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80');
-}
-
-.cell-bg-2 {
-    background-image: url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80');
-}
-
-.cell-bg-3 {
-    background-image: url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80');
-}
-
-.cell-bg-4 {
-    background-image: url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=80');
-}
-
-.cell-bg-5 {
-    background-image: url('https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=900&q=80');
-}
-
-.cell-bg-6 {
-    background-image: url('https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=900&q=80');
-}
-
-.cell-hover-details {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: flex-end;
-    padding: 25px;
-    color: white;
-    background: linear-gradient(transparent, rgba(0,0,0,.55));
-}
-
-.cell-hover-details h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 27px;
-    font-weight: 400;
-}
-
-.minimal-statement {
-    padding: 110px 9%;
-    background: #EAE8E2;
-}
-
-.statement-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-}
-
-.statement-column h3 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 38px;
-    font-weight: 400;
-    line-height: 1.2;
-    margin-bottom: 25px;
-}
-
-.statement-column p {
-    color: #686761;
-    font-size: 13px;
-}
-
-.statement-column-list {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    font-size: 12px;
-}
-
-.list-item-minimal {
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 12px;
-}
-
-.list-item-minimal span {
-    margin-right: 12px;
-}
-
-.inquire {
-    padding: 110px 9%;
-    background: var(--ivory);
-}
-
-.inquire-wrapper {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-}
-
-.inquire-brief h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 52px;
-    font-weight: 400;
-    line-height: 1.1;
-    margin: 25px 0;
-}
-
-.address-card-luxury {
-    margin-top: 40px;
-    font-size: 12px;
-    color: #666;
-}
-
-.address-card-luxury p {
-    margin-bottom: 12px;
-}
-
-.address-card-luxury a {
-    text-decoration: none;
-}
-
-.studio-location {
-    letter-spacing: 2px;
-    color: var(--charcoal);
-}
-
-.gold-accent-link {
-    color: var(--charcoal);
-}
-
-.luxury-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.form-row-split {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-}
-
-.luxury-form input,
-.luxury-form textarea {
+.site-header nav a:hover::after {
     width: 100%;
-    border: none;
-    border-bottom: 1px solid var(--line);
-    padding: 15px 5px;
-    background: transparent;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 12px;
-    outline: none;
-    resize: vertical;
 }
 
-.luxury-form input:focus,
-.luxury-form textarea:focus {
-    border-color: var(--charcoal);
+/* FITTEK – MONOCHROME LUXURY THEME */
+
+:root {
+    --ivory: #FFFFFF;
+    --white: #FFFFFF;
+    --grey: #777777;
+    --charcoal: #202020;
+    --light-grey: #F2F2F2;
+    --line: #DADADA;
 }
 
-.form-submit-luxury {
-    padding: 16px 25px;
-    background: var(--charcoal);
-    color: white;
-    border: 1px solid var(--charcoal);
-    font-family: 'Montserrat', sans-serif;
-    font-size: 10px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: .3s;
+/* Brand */
+.brand-name {
+    color: #202020;
 }
 
-.form-submit-luxury:hover {
-    background: transparent;
-    color: var(--charcoal);
+.brand-tagline {
+    color: #777777;
 }
 
-.editorial-footer {
-    padding: 35px 8%;
-    background: #292929;
-    color: #ddd;
+/* Header navigation */
+.site-header {
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid #E5E5E5;
 }
 
-.footer-bottom {
-    display: flex;
-    justify-content: space-between;
-    gap: 20px;
-    font-size: 10px;
-    letter-spacing: .5px;
+.site-header nav a {
+    color: #333333;
 }
 
-.credits {
-    color: #aaa;
+.site-header nav a:hover {
+    color: #777777;
 }
 
-/* TABLET */
-
-@media (max-width: 900px) {
-    .luxury-services-grid,
-    .immersive-portfolio-wall {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .about-container,
-    .statement-grid,
-    .inquire-wrapper {
-        gap: 40px;
-    }
+.site-header nav a::after {
+    background: #333333;
 }
 
-/* MOBILE */
-
-@media (max-width: 768px) {
-    .site-header {
-        position: relative;
-        padding: 18px 5%;
-        background: var(--ivory);
-        flex-wrap: wrap;
-        gap: 18px;
-    }
-
-   .brand-logo {
-    width: 52px;
-    height: 52px;
-    object-fit: contain;
-    }
-
-    .brand-name {
-        font-size: 21px;
-    }
-
-    .site-header nav {
-        width: 100%;
-        justify-content: space-between;
-        gap: 8px;
-    }
-
-    .site-header nav a {
-        font-size: 9px;
-    }
-
-    .hero {
-        min-height: 620px;
-        height: auto;
-        padding: 100px 7%;
-        background-position: center;
-    }
-
-    .hero h1 {
-        font-size: 48px;
-    }
-
-    .about,
-    .services,
-    .portfolio,
-    .minimal-statement,
-    .inquire {
-        padding: 75px 7%;
-    }
-
-    .about-container,
-    .statement-grid,
-    .inquire-wrapper {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-
-    .about-visual-panel {
-        min-height: 350px;
-    }
-
-    .luxury-services-grid,
-    .immersive-portfolio-wall {
-        grid-template-columns: 1fr;
-    }
-
-    .service-strip-card {
-        min-height: 300px;
-    }
-
-    .portfolio-cell {
-        height: 280px;
-    }
-
-    .inquire-brief h2 {
-        font-size: 42px;
-    }
-
-    .form-row-split {
-        grid-template-columns: 1fr;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        text-align: center;
-    }
-}
-
-/* SMALL PHONES */
-
-@media (max-width: 380px) {
-    .brand-container {
-        gap: 9px;
-    }
-
-    .brand-logo {
-        width: 38px;
-        height: 38px;
-    }
-
-    .brand-name {
-        font-size: 19px;
-        letter-spacing: 3px;
-    }
-
-    .brand-tagline {
-        font-size: 8px;
-    }
-
-    .site-header nav a {
-        font-size: 8px;
-    }
-
-    .hero h1 {
-        font-size: 40px;
-    }
-}
-/* FITTEK CINEMATIC VIDEO BACKGROUND */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-}
-
-.hero-video {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: -2;
-}
-
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        90deg,
-        rgba(0, 0, 0, 0.55),
-        rgba(0, 0, 0, 0.20)
-    );
-    z-index: -1;
-    pointer-events: none;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 1;
-}
-
-/* Mobile video adjustment */
-@media (max-width: 768px) {
-    .hero-video {
-        object-position: center;
-    }
-
-    .hero-overlay {
-        background: rgba(0, 0, 0, 0.45);
-    }
-}
-
-/* FITTEK HERO BRAND LABEL */
-
+/* Hero label */
 .hero-eyebrow {
-    display: inline-block;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 4px;
-    color: #9b793e;
-    opacity: 1;
-    text-transform: uppercase;
-    margin-bottom: 22px;
-    position: relative;
+    color: #333333;
 }
 
 .hero-eyebrow::after {
-    content: "";
-    display: block;
-    width: 48px;
-    height: 2px;
-    background: #b89555;
-    margin-top: 12px;
-}
-/* FITTEK – Architectural Header Background */
-
-.site-header {
-    background-color: #faf9f6;
-    background-image:
-        linear-gradient(rgba(184, 149, 85, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(184, 149, 85, 0.07) 1px, transparent 1px);
-    background-size: 35px 35px;
-    border-bottom: 1px solid rgba(184, 149, 85, 0.20);
-    position: absolute;
-    overflow: hidden;
-    isolation: isolate;
+    background: #555555;
 }
 
-/* Subtle architectural linework */
-.site-header::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0.45;
-    background:
-        linear-gradient(90deg, transparent 48%, rgba(184,149,85,0.15) 48.2%, transparent 48.5%),
-        linear-gradient(0deg, transparent 65%, rgba(184,149,85,0.12) 65.2%, transparent 65.5%),
-        repeating-linear-gradient(
-            135deg,
-            transparent 0px,
-            transparent 45px,
-            rgba(120,120,120,0.035) 46px,
-            transparent 47px
-            /* FITTEK – Subtle Grey Architectural Header */
-
-.site-header {
-    position: absolute;
-    background-color: #ffffff;
-    overflow: hidden;
-    isolation: isolate;
+/* Section labels and headings */
+.section-eyebrow {
+    color: #777777;
 }
 
-.site-header::before {
-    content: "";
-    position: absolute;
-    top: -35px;
-    right: 2%;
-    width: 48%;
-    height: 180px;
-    z-index: -1;
-    pointer-events: none;
-
-    background-image: url("https://www.transparenttextures.com/patterns/architect.jpg");
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-
-    opacity: 0.12;
-    filter: grayscale(100%);
+.minimal-title,
+.hero h1,
+.inquire-brief h2,
+.statement-column h3 {
+    color: #202020;
 }
-        );
+
+/* Buttons */
+.btn-luxury {
+    border-color: #292929;
+    color: #292929;
 }
+
+.btn-luxury:hover {
+    background: #292929;
+    color: #FFFFFF;
+}
+
+/* Links */
+.gold-accent-link {
+    color: #333333;
+}
+
+/* Form */
+.form-submit-luxury {
+    background: #292929;
+    border-color: #292929;
+}
+
+.form-submit-luxury:hover {
+    background: #FFFFFF;
+    color: #292929;
+}
+
