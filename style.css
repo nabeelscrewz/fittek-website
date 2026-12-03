@@ -832,3 +832,37 @@ a {
     line-height: 1;
     color: #555555;
 }
+.brand-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+}
+
+.brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    color: #202020;
+    text-align: justify;
+}
+
+.brand-tagline {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 2.1px;
+    line-height: 1.2;
+    color: #555555;
+    text-align: justify;
+    text-align-last: justify;
+    white-space: nowrap;
+}
