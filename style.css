@@ -688,3 +688,27 @@ a {
         background: rgba(0, 0, 0, 0.45);
     }
 }
+
+/* FITTEK HERO BRAND LABEL */
+
+.hero-eyebrow {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: #9b793e;
+    opacity: 1;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+    position: relative;
+}
+
+.hero-eyebrow::after {
+    content: "";
+    display: block;
+    width: 48px;
+    height: 2px;
+    background: #b89555;
+    margin-top: 12px;
+}
